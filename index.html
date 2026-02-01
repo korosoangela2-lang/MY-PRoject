@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akan Name Generator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+    <h1>Akan Name Generator</h1>
+    <p>Enter your birthdate and gender to find your Akan name.</p>
+</header>
+
+<section>
+    <form id="akanForm">
+        <label for="birthdate">Birthdate:</label><br>
+        <input type="date" id="birthdate" name="birthdate" required>
+
+        <br><br>
+
+        <span>Gender:</span><br>
+        <input type="radio" id="male" name="gender" value="male" required>
+        <label for="male">Male</label>
+
+        <input type="radio" id="female" name="gender" value="female">
+        <label for="female">Female</label>
+
+        <br><br>
+
+        <button type="submit">Get Akan Name</button>
+    </form>
+</section>
+
+<section>
+    <h2>Your Akan Name:</h2>
+    <p id="result"></p>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
+
+
+           
