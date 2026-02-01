@@ -1,19 +1,20 @@
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background-color: #f4f6f8;
+    background-color: black;
     margin: 0;
     padding: 0;
+    
 }
 header, section {
     max-width: 500px;
     margin: 20px auto;
-    background: #ffffff;
+    background: wheat;
     padding: 20px;
     border-radius: 8px;
 }
 h1 {
     text-align: center;
-    color: #333;
+    color: aquamarine;
 }
 header p {
     text-align: center;
@@ -40,8 +41,10 @@ button {
     font-size: 16px;
     cursor: pointer;
 }
-button:hover {
-    background-color: #45a049;
+#akanForm:hover{
+    background-color: cyan;
+    text-decoration: line-through;
+    
 }
 #result {
     font-size: 18px;
@@ -49,3 +52,13 @@ button:hover {
     color: #4CAF50;
     text-align: center;
 }
+form{
+    background-color: whitesmoke;
+    font-family: cursive;
+    font-size: 16px;
+}
+
+
+
+
+

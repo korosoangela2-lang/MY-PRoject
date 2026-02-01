@@ -4,7 +4,7 @@
 The Akan Name Generator is a web application that calculates a user’s Akan name based on their birthdate and gender. Akan names originate from Ghanaian culture, where children are traditionally named according to the day of the week on which they were born. This application uses JavaScript logic to determine the day of the week and assigns the appropriate Akan name.
 
 ## Author
-**Your Name Here**
+**Angela**
 
 ## Live Site
 🔗 https://your-username.github.io/akan-name-generator/
