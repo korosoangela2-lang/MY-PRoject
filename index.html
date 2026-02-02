@@ -4,34 +4,38 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Akan Name Generator</title>
+    
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
 <header>
-    <h1>Akan Name Generator</h1>
-    <p>Enter your birthdate and gender to find your Akan name.</p>
+    <p>
+        Akan names are traditional names from the Akan people of Ghana and Ivory Coast,
+        determined by the day of the week a child is born. These names reflect the child's
+        character and spiritual connection to the day.
+    </p>
 </header>
 
-<section>
-    <form id="akanForm">
-        <label for="birthdate">Birthdate:</label><br>
-        <input type="date" id="birthdate" name="birthdate" required>
+<h2>Enter your birthdate and gender to find your Akan name.</h2>
 
-        <br><br>
+<form id="akanForm">
+    <label for="birthdate">Birthdate:</label><br>
+    <input type="date" id="birthdate" name="birthdate" required>
 
-        <span>Gender:</span><br>
-        <input type="radio" id="male" name="gender" value="male" required>
-        <label for="male">Male</label>
+    <br><br>
 
-        <input type="radio" id="female" name="gender" value="female">
-        <label for="female">Female</label>
+    <label for="gender">Gender:</label><br>
+    <select id="gender" name="gender" required>
+        <option value="">-- Select Gender --</option>
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+    </select>
 
-        <br><br>
+    <br><br>
 
-        <button type="submit">Get Akan Name</button>
-    </form>
-</section>
+    <button type="submit">Get Akan Name</button>
+</form>
 
 <section>
     <h2>Your Akan Name:</h2>
@@ -39,8 +43,8 @@
 </section>
 
 <script src="script.js"></script>
+
 </body>
 </html>
-
 
            

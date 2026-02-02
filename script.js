@@ -1,60 +1,63 @@
-// Get user input
-const birthdate = document.getElementById("birthdate").value;
-const gender = document.querySelector('input[name="gender"]:checked');
+document.getElementById("akanForm").addEventListener("submit", function (e) {
+    e.preventDefault();
 
+    // 1. Get user input
+    const birthdate = document.getElementById("birthdate").value;
+    const gender = document.getElementById("gender").value;
 
-// Check if birthdate is provided
-if (!birthdate) {
-    result.textContent = "Please enter your birthdate.";
-    return;
-}
+    // 2. Validate input
+    if (birthdate === "") {
+        alert("Please select your birthdate.");
+        return;
+    }
 
-// Check if gender is selected
-if (!gender) {
-    result.textContent = "Please select your gender.";
-    return;
-}
+    if (gender === "") {
+        alert("Please select your gender.");
+        return;
+    }
 
-// Extract day, month, year
-const [year, month, day] = birthdate.split("-").map(Number);
+    // 3. Extract day, month, year
+    const date = new Date(birthdate);
+    let DD = date.getDate();
+    let MM = date.getMonth() + 1; // months start from 0
+    let YY = date.getFullYear();
 
-// Validate day and month
-if (day < 1 || day > 31) {
-    result.textContent = "Day must be between 1 and 31.";
-    return;
-}
-if (month < 1 || month > 12) {
-    result.textContent = "Month must be between 1 and 12.";
-    return;
-}
+    // 3a. Adjust month & year for Jan/Feb (Zeller-style)
+    if (MM < 3) {
+        MM += 12;
+        YY -= 1;
+    }
 
-// Split year into CC and YY
-const CC = Math.floor(year / 100);
-const YY = year % 100;
-const MM = month;
-const DD = day;
+    // 4. Zeller’s Congruence formula
+    const K = YY % 100;          // year within century
+    const J = Math.floor(YY / 100); // zero-based century
 
-// Day of week calculation
-const d = (
-    (4 * CC - 2 * CC - 1) +
-    (45 * YY) +
-    Math.floor((10 * (MM + 1)) / 26) +
-    DD
-) % 7;
+    const h = (DD + Math.floor((13 * (MM + 1)) / 5) + K + Math.floor(K / 4) + Math.floor(J / 4) + (5 * J)) % 7;
 
-// Akan names
-const maleNames = ["Kwasi", "Kwadwo", "Kwabena", "Kwaku", "Yaw", "Kofi", "Kwame"];
-const femaleNames = ["Akosua", "Adwoa", "Abenaa", "Akua", "Yaa", "Afua", "Ama"];
+    // Zeller’s formula gives: 0=Saturday, 1=Sunday, 2=Monday, ...
+    const index = (h + 6) % 7; // shift so 0=Sunday, 1=Monday, ...
 
-// Ensure positive index
-const dayIndex = (d + 7) % 7;
+    // 5. Akan names arrays
+    const days = [
+        "Sunday", "Monday", "Tuesday",
+        "Wednesday", "Thursday", "Friday", "Saturday"
+    ];
 
-// Select Akan name
-const akanName =
-    gender.value === "male"
-        ? maleNames[dayIndex]
-        : femaleNames[dayIndex];
+    const maleNames = [
+        "Kwasi", "Kwadwo", "Kwabena",
+        "Kwaku", "Yaw", "Kofi", "Kwame"
+    ];
 
+    const femaleNames = [
+        "Akosua", "Adwoa", "Abenaa",
+        "Akua", "Yaa", "Afua", "Ama"
+    ];
 
+    // 6. Pick Akan name
+    const akanName = gender === "male" ? maleNames[index] : femaleNames[index];
 
-   
+    // 7. Display result
+    document.getElementById("result").innerHTML =
+        `You were born on <strong>${days[index]}</strong>.<br>
+        Your Akan name is <strong>${akanName}</strong>.`;
+});
